@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.env
+.env.local
+.env.*.local
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+/data/
+coverage/
+.DS_Store
+.vscode/
+.idea/
+tests/fixtures/whoop-responses/*.local.json
