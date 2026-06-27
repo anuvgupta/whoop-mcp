@@ -126,6 +126,11 @@ The default deployment is **Option A: authless with URL obscurity**. The `/mcp` 
 
 For a production-grade deployment, implement **Option B** (full OAuth 2.1 + PKCE on the MCP side); the config hooks (`MCP_OAUTH_*`) are reserved for it.
 
+## Roadmap
+
+- [ ] **Protect the current app with auth.** Today the `/mcp` endpoint is authless (Option A — URL obscurity only); anyone who learns the URL can read the data. Add an authentication layer on `/mcp` so only authorized clients can call the tools. The `MCP_OAUTH_*` config flags are reserved for this but not yet implemented. This still serves a single shared WHOOP account — it just controls *who may read it*.
+- [ ] **Let other people use it with their own WHOOP account.** Make the server multi-tenant: each user runs their own WHOOP sign-in (Flow A) and sees only their own data. This is a larger change — the single-row `whoop_tokens` table becomes per-user, MCP sessions map to users, and all caches are keyed by user.
+
 ## Development
 
 * `npm run build` — compile TypeScript to `dist/`
